@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Tamales artesanales entre Girardot y el Tolima y gaseosas frías. Arma tu pedido y coordina por WhatsApp."
+  />
+  <title>Tamales de la Casa | Girardot & Tolima</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="flag-strip" aria-hidden="true">
+        <span class="f-red"></span>
+        <span class="f-white"></span>
+        <span class="f-green"></span>
+        <span class="f-vinotinto"></span>
+        <span class="f-yellow"></span>
+      </div>
+      <div>
+       <h2>Tamales de la Casa</h2> 
+        <span>Sabor Girardot · Tradición Tolimense</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="store-view" class="container">
+    <section class="hero">
+      <span class="hero-badge">Girardot, Cundinamarca · Departamento del Tolima</span>
+      <h2>Tamales recién hechos y gaseosas bien frías</h2>
+      <p>Elige tus tamales Clásico, Suave o Vegetariano y acompáñalos con Coca-Cola o Kola Sol.</p>
+    </section>
+
+    <section id="tamales-section" aria-label="Catálogo de tamales">
+      <h3 class="section-title">Nuestros tamales</h3>
+      <div id="catalog-grid" class="grid"></div>
+    </section>
+
+    <section id="drinks-section" aria-label="Gaseosas y bebidas">
+      <h3 class="section-title">Gaseosas</h3>
+      <div id="drinks-grid" class="grid"></div>
+    </section>
+
+    <section id="pay-order-section" class="checkout-panel hidden" aria-label="Enviar pedido por WhatsApp">
+      <div class="order-card">
+        <div class="order-card-header">
+          <h3>Enviar pedido por WhatsApp</h3>
+          <span class="order-pill order-pill-wa">WhatsApp</span>
+        </div>
+
+        <div id="checkout-summary" class="checkout-summary"></div>
+        <div class="cart-total-row">
+          <span>Total a pagar</span>
+          <strong id="checkout-total">$0</strong>
+        </div>
+
+        <form id="whatsapp-form" class="checkout-form">
+          <label>
+            Nombre del cliente
+            <input type="text" id="customer-name" required placeholder="Ej. Laura Gómez" />
+          </label>
+          <label>
+            Teléfono / WhatsApp
+            <input type="tel" id="customer-phone" required placeholder="Ej. 3001234567" />
+          </label>
+          <label>
+            Dirección o punto de entrega
+            <input type="text" id="customer-address" required placeholder="Ej. Cra 10 # 15-20, Girardot" />
+          </label>
+          <label>
+            Notas adicionales (opcional)
+            <input type="text" id="customer-notes" placeholder="Sin ají, hora de entrega, medio de pago deseado..." />
+          </label>
+          <div class="checkout-actions">
+            <button type="button" id="btn-back-catalog" class="btn btn-ghost">
+              Seguir eligiendo
+            </button>
+            <button type="submit" class="btn btn-whatsapp">
+              Enviar por WhatsApp
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <section id="admin-view" class="container hidden">
+    <div class="admin-header">
+      <div>
+        <h2>Panel de Administrador</h2>
+        <p id="admin-user-label"></p>
+      </div>
+      <div class="admin-actions">
+        <button type="button" id="btn-back-store" class="btn btn-ghost">Ver tienda</button>
+        <button type="button" id="btn-logout" class="btn btn-primary">Cerrar sesión</button>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <span>Pedidos registrados</span>
+        <strong id="stat-orders-count">0</strong>
+      </div>
+      <div class="stat-card">
+        <span>Productos vendidos</span>
+        <strong id="stat-units-sold">0</strong>
+      </div>
+      <div class="stat-card">
+        <span>Ingresos estimados</span>
+        <strong id="stat-revenue">$0</strong>
+      </div>
+    </div>
+
+    <div class="admin-table-wrap">
+      <h3>Historial de pedidos</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Fecha</th>
+            <th>Cliente</th>
+            <th>Detalle del pedido</th>
+            <th>Total</th>
+            <th>Estado</th>
+          </tr>
+        </thead>
+        <tbody id="admin-orders-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <dialog id="auth-dialog" class="modal">
+    <form method="dialog" class="modal-box" id="auth-form">
+      <h3>Acceso Administrador</h3>
+      <p class="modal-help">
+        Ingresa con tu cuenta de administrador (<strong>admin@tamales.com</strong> en esta prueba local).
+      </p>
+      <label>
+        Nombre
+        <input type="text" id="auth-name" placeholder="Administrador" />
+      </label>
+      <label>
+        Correo electrónico
+        <input type="email" id="auth-email" required placeholder="admin@tamales.com" />
+      </label>
+      <label>
+        Contraseña
+        <input type="password" id="auth-password" required placeholder="••••••••" />
+      </label>
+      <div class="modal-actions">
+        <button type="button" id="btn-close-modal" class="btn btn-ghost">Cancelar</button>
+        <button type="submit" class="btn btn-primary">Entrar al panel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <button
+    type="button"
+    id="floating-basket-btn"
+    class="floating-basket"
+    aria-label="Abrir canasta de compras"
+  >
+    <span class="basket-icon" aria-hidden="true">🧺</span>
+    <span id="floating-basket-count" class="basket-badge">0</span>
+  </button>
+
+  <aside id="basket-drawer" class="basket-drawer hidden" aria-label="Detalle de canasta">
+    <div class="basket-drawer-header">
+      <h3>Tu canasta</h3>
+      <button type="button" id="close-basket-btn" class="basket-close" aria-label="Cerrar canasta">
+        ✕
+      </button>
+    </div>
+
+    <div id="basket-drawer-items" class="basket-drawer-items"></div>
+
+    <div class="basket-drawer-footer">
+      <div class="basket-total-line">
+        <span>Total a pagar</span>
+        <strong id="basket-drawer-total">$0</strong>
+      </div>
+      <button type="button" id="btn-pay-order" class="btn btn-whatsapp btn-full">
+        Pagar pedido
+      </button>
+    </div>
+  </aside>
+
+  <script src="script.js"></script>
+</body>
+</html>
